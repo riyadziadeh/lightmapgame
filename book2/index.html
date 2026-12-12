@@ -273,7 +273,7 @@ const S=[
 {img:2,o:'60% 40%',mood:'calm',iris:[47,10],pre:[
  L('n',"Mom traced the golden letters with her finger.","مرّرت ماما إصبعها على الحروف الذهبية."),
  L('mama',"Look at the way this R curls. I used to write my R's just like that.","شوفوا كيف هالراء مدوّرة. أنا كنت أكتب الراء هيك بالزبط.")],
- game:{t:'find',at:[65,24],r:9,who:'mama',p:['Find the curly golden R!','لاقي الراء الذهبية المدوّرة!']},
+ game:{t:'rub',at:[65,24],r:9,who:'mama',p:['Rub the dust away to uncover the curly golden R!','امسح الغبار لتكشف الراء الذهبية المدوّرة!']},
  post:[L('n',"Teta Kamelia kept pouring the tea. She didn't say a word. She only smiled.","ظلّت تيتا كاميليا تصبّ الشاي. لم تقل كلمة. اكتفت بالابتسام."),
  L('joy',"But where does rain go to sleep?","بس وين بينام المطر؟")]},
 {img:3,o:'55% 45%',mood:'calm',iris:[60,20],pre:[
@@ -301,7 +301,7 @@ const S=[
 {img:7,o:'40% 60%',mood:'night',iris:[60,12],pre:[
  L('teta',"This is the Fading. My grandmother told me about it. When people forget a place, it slowly loses its color.","هذا التلاشي. حكتلي عنه جدّتي. لما الناس ينسوا مكان، بيبلش يفقد ألوانه شوي شوي."),
  L('n',"Mom unrolled the map. Near Fuheis, a small spot had turned grey.","فتحت ماما الخريطة. قرب الفحيص، صارت بقعة صغيرة رمادية.")],
- game:{t:'find',at:[36,62],r:12,who:'mama',p:['Find the grey spot on the map!','لاقي البقعة الرمادية على الخريطة!']},
+ game:{t:'memory',who:'mama',p:['Remember the pattern, so the place is not forgotten!','تذكّر النمط، حتى لا يُنسى المكان!']},
  post:[L('mama',"If nobody remembers this place, it could fade away completely.","إذا ما حدا تذكّر هالمكان، ممكن يختفي تمامًا.")]},
 {img:8,o:'60% 60%',mood:'tense',iris:[30,25],pre:[
  L('jack',"Then let's find the cross, fast!","يلا نلاقي الصليب، بسرعة!"),
@@ -332,7 +332,7 @@ const S=[
  L('jack',"A forgotten cross is waiting! I found it because I went slow!","صليب منسيّ ينتظر! لقيته لأني مشيت شوي شوي!")]},
 {img:13,o:'60% 55%',mood:'calm',iris:[72,24],pre:[
  L('n',"Simsim trotted to a large stone and sat down beside it. Joy followed.","ركضت سمسم إلى حجر كبير وجلست بجانبه. ولحقتها جوي.")],
- game:{t:'find',at:[66,64],r:12,who:'joy',p:['Find the stone basin!','لاقي الجرن الحجري!']},
+ game:{t:'fill',at:[66,64],r:12,who:'joy',p:['Help Joy pour water into the stone!','ساعد جوي تسكب الماء في الحجر!']},
  post:[L('n',"It was a basin, carved right into the rock.","كان جرنًا منحوتًا في الصخر."),
  L('mama',"This is where people were baptized, washed in water to begin a new journey of faith.","هنا كان الناس يتعمّدون، يغتسلون بالماء ليبدأوا رحلة إيمان جديدة."),
  L('joy',"Like the Jordan River water!","مثل مي نهر الأردن!"),L('n',"The basin shimmered soft blue.","ولمع الجرن بلون أزرق ناعم.")]},
@@ -576,6 +576,27 @@ run(g){return new Promise(res=>{prompt(g.p,'face/jack.webp');kb.classList.add('s
  on(b,'pointerdown',tap);on(stage,'pointerdown',tap);on(document,'keydown',e=>{if(e.key===' ')tap(e)});
  const me=gg;const loop=()=>{if(!alive||me!==gg)return;prog=Math.min(100,prog+v*.35);v*=.95;bar.style.width=prog+'%';pan.style.transform=`scale(1.16) translateX(${(LANG==='ar'?-1:1)*0+6-prog*.12}%)`;
   if(prog>=100){alive=false;SFX.whoosh();burst([69,87],40);setTimeout(()=>{clear();res()},700);return}requestAnimationFrame(loop)};loop();cur.hint=()=>pointEl(b)})},
+rub(g){return new Promise(res=>{prompt(g.p,'face/'+g.who+'.webp');const cv=mk('canvas','dust');const R=pan.getBoundingClientRect();const W=cv.width=Math.round(R.width/2),H=cv.height=Math.round(R.height/2);
+ cv.style.cssText='position:absolute;inset:0;width:100%;height:100%;touch-action:none;z-index:4';const c=cv.getContext('2d');
+ c.fillStyle='rgba(120,98,70,.93)';c.fillRect(0,0,W,H);for(let i=0;i<900;i++){c.fillStyle=`rgba(${150+Math.random()*60|0},${120+Math.random()*50|0},${80+Math.random()*40|0},${.2+Math.random()*.4})`;c.fillRect(Math.random()*W,Math.random()*H,2+Math.random()*5,2+Math.random()*5)}
+ layer.append(cv);let down=false,n=0,done=false;const px=[g.at[0]/100*W,g.at[1]/100*H],rr=Math.max(g.r*1.7,14)/100*W;
+ const wipe=e=>{const b=cv.getBoundingClientRect(),x=(e.clientX-b.left)/b.width*W,y=(e.clientY-b.top)/b.height*H;c.globalCompositeOperation='destination-out';c.beginPath();c.arc(x,y,W*.055,0,7);c.fill();c.globalCompositeOperation='source-over';if(++n%8===0)SFX.soft();if(n%6===0)chk()};
+ const chk=()=>{if(done)return;const x0=Math.max(0,px[0]-rr)|0,y0=Math.max(0,px[1]-rr)|0,w=Math.min(W-x0,rr*2)|0,h=Math.min(H-y0,rr*2)|0;const d=c.getImageData(x0,y0,w,h).data;let t=0,k=0;for(let i=3;i<d.length;i+=16){k++;if(d[i]<40)t++}
+  if(t/k>.55){done=true;cv.style.transition='opacity 1s';cv.style.opacity='0';SFX.good();burst(g.at,50);put(mk('div','ring'),g.at);setTimeout(()=>{clear();res()},1300)}};
+ on(cv,'pointerdown',e=>{down=true;try{cv.setPointerCapture(e.pointerId)}catch(_){}wipe(e)});on(cv,'pointermove',e=>{if(down)wipe(e)});on(window,'pointerup',()=>down=false);
+ cur.hint=()=>shimmer(g.at);setTimeout(()=>{if(!done)shimmer(g.at)},9000)})},
+fill(g){return new Promise(res=>{prompt(g.p,'face/'+g.who+'.webp');const w=g.r*2.4;const basin=mk('div','basin','<i></i>');basin.style.cssText=`position:absolute;left:${g.at[0]}%;top:${g.at[1]}%;width:${w}%;aspect-ratio:1.5;transform:translate(-50%,-50%);border-radius:50%;overflow:hidden;box-shadow:0 0 0 3px #fff8,0 0 26px 6px #8fd3ff88;background:#0006`;
+ const wt=basin.firstChild;wt.style.cssText='position:absolute;left:0;right:0;bottom:0;height:0%;background:linear-gradient(#bfe9ff,#4aa8ee);transition:height .12s';layer.append(basin);
+ const b=mk('button','big',`<img src="face/${g.who}.webp" alt=""><span>${LANG==='ar'?'اضغط مطوّلًا… واسكب الماء':'Hold… and pour the water'}</span>`);gui.append(b);
+ let h=0,down=false,done=false;on(b,'pointerdown',e=>{e.preventDefault();down=true});on(window,'pointerup',()=>down=false);
+ const me=gg;let t=0;const loop=()=>{if(done||me!==gg)return;h=down?Math.min(100,h+.55):Math.max(0,h-.25);wt.style.height=h+'%';if(down&&++t%12===0&&A.ctx)pluck(523.25*Math.pow(2,(h/100*7|0)/12*1.7),A.ctx.currentTime,.12,A.sfx);
+  if(h>=100){done=true;SFX.chime();burst(g.at,50,'#bfe6ff');setTimeout(()=>{clear();res()},1200);return}requestAnimationFrame(loop)};loop();cur.hint=()=>pointEl(b)})},
+memory(g){return new Promise(res=>{prompt(g.p,'face/'+g.who+'.webp');const cols=['#ffcf4a','#7fd0ff','#ff9db1','#a8e68a'],notes=[0,4,7,12];const tray=mk('div','tray');const bs=cols.map((c,i)=>{const b=mk('button','item mem','<span></span>');b.style.cssText+=`;--c:${c}`;b.firstChild.style.cssText=`display:block;width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff9,${c} 55%,#0003);opacity:.55;transition:opacity .15s,transform .15s`;b.setAttribute('aria-label','stone '+(i+1));tray.append(b);return b});gui.append(tray);
+ const lit=(i,on_)=>{bs[i].firstChild.style.opacity=on_?'1':'.55';bs[i].firstChild.style.transform=on_?'scale(1.25)':'';if(on_&&A.ctx)pluck(392*Math.pow(2,notes[i]/12),A.ctx.currentTime,.3,A.sfx)};
+ const rounds=[2,3,4];let r=0,seq=[],pos=0,accept=false;const me=gg;
+ const show=async()=>{accept=false;seq=Array.from({length:rounds[r]},()=>Math.random()*4|0);await wait(700);for(const i of seq){if(me!==gg)return;lit(i,true);await wait(520);lit(i,false);await wait(240)}pos=0;accept=true};
+ bs.forEach((b,i)=>{b.onclick=()=>{if(!accept)return;lit(i,true);setTimeout(()=>lit(i,false),220);if(i===seq[pos]){pos++;if(pos===seq.length){accept=false;SFX.good();if(++r>=rounds.length){setTimeout(()=>{SFX.chime();clear();res()},700)}else setTimeout(show,900)}}else{accept=false;b.classList.add('shake');SFX.soft();setTimeout(()=>{b.classList.remove('shake');show()},700)}}});
+ cur.hint=()=>{if(accept)show()};show()})},
 find(g){return new Promise(res=>{prompt(g.p,'face/'+g.who+'.webp');let miss=0,done=false;const h=()=>shimmer(g.at);cur.hint=h;const tm=setTimeout(h,13000);
  on(stage,'pointerdown',e=>{if(done)return;const q=rel(e);if(dist([q.x,q.y],g.at)<g.r){done=true;clearTimeout(tm);hot.querySelectorAll('.shim').forEach(x=>x.remove());put(mk('div','ring'),g.at);burst(g.at,50);SFX.good();setTimeout(()=>{clear();res()},1100)}
   else{put(mk('div','miss'),[q.x,q.y]);SFX.soft();if(++miss>=3)h()}})})},
