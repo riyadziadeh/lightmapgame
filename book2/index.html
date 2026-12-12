@@ -78,6 +78,7 @@ svg{display:block}
 .ib{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#1c1120b8;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:inset 0 0 0 1px #f0b24a44;color:var(--cream);transition:transform .15s}
 .ib svg{width:22px;height:22px}.ib:active{transform:scale(.92)}
 .ib.off{opacity:.45}
+#backBtn svg{transform:scaleX(-1)}html[dir=rtl] #backBtn svg{transform:none}
 #lang{font-weight:800;font-size:15px}
 #count{display:flex;align-items:center;gap:6px;height:44px;padding:0 14px 0 10px;border-radius:22px;background:#1c1120b8;backdrop-filter:blur(8px);box-shadow:inset 0 0 0 1px #f0b24a44;font-weight:800;color:var(--gold)}
 #count svg{width:28px;height:28px;filter:drop-shadow(0 0 4px #b48cff88)}
@@ -92,6 +93,7 @@ svg{display:block}
 </style>
 <header id="top">
   <button class="ib" id="homeBtn" aria-label="Home"><svg><use href="#home"/></svg></button>
+  <button class="ib" id="backBtn" aria-label="Back"><svg viewBox="0 0 48 48"><use href="#arrow"/></svg></button>
   <div id="count" title="Blue raindrops"><svg><use href="#iris"/></svg><span id="cnum">0</span></div>
   <span class="sp"></span>
   <button class="ib" id="hint" aria-label="Hint"><img src="face/teta.webp" alt=""><span id="hintT">تلميح</span></button>
@@ -729,6 +731,7 @@ function start(i){run++;clear();panel.classList.remove('on');advance=null;audioI
 $('#startBtn').onclick=()=>{found=new Set();start(1)};
 $('#contBtn').onclick=()=>{const s=store.get('mol2-save',{i:1,found:[]});found=new Set(s.found||[]);start(s.i||1)};
 window.molJump=i=>start(i);
+$('#backBtn').onclick=()=>{try{VO.pause()}catch(e){}start(Math.max(1,(cur.scene||1)-1))};
 let instEv=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e;$('#instBtn').classList.remove('hidden')});
 $('#instBtn').onclick=async()=>{if(!instEv)return;instEv.prompt();try{await instEv.userChoice}catch(e){}instEv=null;$('#instBtn').classList.add('hidden')};
 
