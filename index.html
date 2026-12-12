@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>خريطة النور · The Light Map</title>
+<meta name="claude:search" content="Home screen for a bilingual Arabic and English interactive picture-book game series for children. Two cards open Book 1, The First Flame, and Book 2, The Hill of Wells. Warm, storybook look.">
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at 50% 0,#4b2a14,#1c1008);color:#fff4dc;font-family:system-ui,"Segoe UI",Tahoma,sans-serif;display:flex;flex-direction:column;align-items:center;padding:24px 16px}
+h1{margin:10px 0 2px;font-size:clamp(28px,5vw,48px);color:#ffd66b;text-align:center}p.s{margin:0 0 22px;opacity:.85;text-align:center}
+.row{display:flex;gap:22px;flex-wrap:wrap;justify-content:center;width:100%;max-width:1000px}
+a.card{flex:1 1 380px;max-width:480px;background:#2a1809;border:2px solid #6b4423;border-radius:22px;overflow:hidden;text-decoration:none;color:inherit;transition:transform .2s,border-color .2s;box-shadow:0 10px 30px #0008}
+a.card:hover,a.card:focus-visible{transform:translateY(-4px);border-color:#ffd66b;outline:none}
+a.card img{width:100%;display:block;aspect-ratio:16/9;object-fit:cover}
+.t{padding:14px 18px 18px}.t b{display:block;font-size:22px;color:#ffd66b}.t span{opacity:.85}
+.go{display:inline-block;margin-top:10px;background:#f3b94d;color:#2a1809;font-weight:700;border-radius:999px;padding:8px 20px}
+#lg{position:fixed;top:12px;inset-inline-start:12px;background:#2a1809;color:#ffd66b;border:2px solid #6b4423;border-radius:999px;padding:8px 16px;font-size:16px;cursor:pointer}
+</style></head><body>
+<button id="lg">EN</button>
+<h1 id="h">خريطة النور</h1><p class="s" id="sub">اختر الكتاب</p>
+<div class="row">
+<a class="card" id="c1" href="book1/index.html"><img src="cover1.webp" alt=""><div class="t"><b id="t1"></b><span id="d1"></span><br><span class="go" id="g1"></span></div></a>
+<a class="card" id="c2" href="book2/index.html"><img src="cover2.webp" alt=""><div class="t"><b id="t2"></b><span id="d2"></span><br><span class="go" id="g2"></span></div></a>
+</div>
+<script>
+const q=new URLSearchParams(location.search).get('l');let L=(q==='en'||q==='ar')?q:'ar';
+try{if(!q)L=localStorage.getItem('hub-lang')||'ar'}catch(e){}
+const X={ar:{h:'خريطة النور',s:'اختر الكتاب',t1:'الكتاب الأول · الشعلة الأولى',d1:'عيلتنا بتشعل الشعلة الأولى على خريطة النور.',t2:'الكتاب الثاني · تلّة الآبار',d2:'رحلة لتلّة قديمة قرب الفحيص.',g:'العب',lg:'EN'},
+en:{h:'The Light Map',s:'Choose a book',t1:'Book 1 · The First Flame',d1:'Our family lights the first flame on the map.',t2:'Book 2 · The Hill of Wells',d2:'A trip to an ancient hill near Fuheis.',g:'Play',lg:'ع'}};
+function ap(){const x=X[L];document.documentElement.lang=L;document.documentElement.dir=L==='ar'?'rtl':'ltr';
+h.textContent=x.h;sub.textContent=x.s;t1.textContent=x.t1;d1.textContent=x.d1;t2.textContent=x.t2;d2.textContent=x.d2;g1.textContent=g2.textContent=x.g;lg.textContent=x.lg;
+c1.href='book1/index.html?l='+L;c2.href='book2/index.html?l='+L;document.title=x.h}
+lg.onclick=()=>{L=L==='ar'?'en':'ar';try{localStorage.setItem('hub-lang',L)}catch(e){}ap()};ap();
+</script></body></html>
